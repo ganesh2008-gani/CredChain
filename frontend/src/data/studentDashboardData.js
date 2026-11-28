@@ -9,7 +9,7 @@ export const INITIAL_STUDENT_PROFILE = {
   graduationYear: '2026',
   gpa: '8.94 / 10.0',
   headline: 'Final-year CS undergraduate exploring distributed systems & applied cryptography.',
-  walletAddress: '0x71C9...4F2A (Demo Placeholder)',
+  walletAddress: 'Not linked yet',
   accountStatus: 'Demo Student Session',
   preferences: {
     verificationAlerts: true,
@@ -27,19 +27,10 @@ export const INITIAL_CERTIFICATES = [
     issuerCode: 'PIT-REG-01',
     issuedDate: '2026-05-18',
     grade: 'First Class with Distinction',
-    verificationStatus: 'pending_onchain',
-    verificationLabel: 'Pending On-Chain Verification (Demo)',
+    statusKey: 'issued',
+    verificationLabel: 'Issued Record (Demo)',
     verificationNote:
-      'Demo certificate record. Live cryptographic proof validation will activate once Solidity smart contracts are integrated.',
-    blockchainDemo: {
-      isDemo: true,
-      network: 'Sepolia / Hardhat (Planned — Demo)',
-      txHash: '0x9b4e71a04d8c31b2e6f9814c72a90188e3d1c72a',
-      blockNumber: '#0 (Demo Placeholder)',
-      contractAddress: '0x0000...DEMO (Not Deployed)',
-      ipfsCid: 'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi',
-      timestamp: 'Demo Record · Not Anchored On-Chain',
-    },
+      'Sample academic credential displayed in your student wallet preview.',
   },
   {
     id: 'CRED-DEMO-2025-4103',
@@ -49,19 +40,10 @@ export const INITIAL_CERTIFICATES = [
     issuerCode: 'PIT-CS-04',
     issuedDate: '2025-11-12',
     grade: 'Grade A+',
-    verificationStatus: 'awaiting_ipfs',
-    verificationLabel: 'Awaiting IPFS Pinning (Demo)',
+    statusKey: 'issued',
+    verificationLabel: 'Issued Record (Demo)',
     verificationNote:
-      'Demo record awaiting Pinata IPFS document upload and smart contract hash registration.',
-    blockchainDemo: {
-      isDemo: true,
-      network: 'Sepolia / Hardhat (Planned — Demo)',
-      txHash: '0x4a19c8e22f0b81d3a992341b0057c3d192fa881e',
-      blockNumber: '#0 (Demo Placeholder)',
-      contractAddress: '0x0000...DEMO (Not Deployed)',
-      ipfsCid: 'bafybeihkoviema7g3gxyt6la7vd5ho32ictqbilu3wnlo3rs7ewhnp7lly',
-      timestamp: 'Demo Record · Not Anchored On-Chain',
-    },
+      'Sample specialization credential available for viewing and download.',
   },
   {
     id: 'CRED-DEMO-2025-1984',
@@ -71,19 +53,10 @@ export const INITIAL_CERTIFICATES = [
     issuerCode: 'PIT-ENG-02',
     issuedDate: '2025-06-04',
     grade: '9.1 / 10.0',
-    verificationStatus: 'unverified_preview',
-    verificationLabel: 'Unverified Preview (Demo)',
+    statusKey: 'pending',
+    verificationLabel: 'Pending Review (Demo)',
     verificationNote:
-      'Preview entry only. Authentic verification requires an active blockchain RPC and deployed CredChain contract.',
-    blockchainDemo: {
-      isDemo: true,
-      network: 'Sepolia / Hardhat (Planned — Demo)',
-      txHash: '0x62f0d91a31e44b9028c19e3f55b7021d8c4a3019',
-      blockNumber: '#0 (Demo Placeholder)',
-      contractAddress: '0x0000...DEMO (Not Deployed)',
-      ipfsCid: 'bafybeibml5uieyxa5tufngvg7fgwbvevifubmi5c6m7e4f2z3q4k5r6s7t',
-      timestamp: 'Demo Record · Not Anchored On-Chain',
-    },
+      'Sample academic addendum pending final registrar confirmation.',
   },
 ];
 
@@ -94,8 +67,8 @@ export const DEMO_VERIFICATION_HISTORY = [
     certificateId: 'CRED-DEMO-2026-8492',
     certificateTitle: 'Bachelor of Technology in Computer Science & Engineering',
     checkedAt: '2026-11-26 14:22 IST',
-    channel: 'QR Preview Link',
-    outcome: 'Preview Checked (Not Verified On-Chain)',
+    channel: 'QR Code Scan',
+    outcome: 'Preview Record Checked',
   },
   {
     id: 'VER-LOG-103',
@@ -104,7 +77,7 @@ export const DEMO_VERIFICATION_HISTORY = [
     certificateTitle: 'Applied Cryptography & Blockchain Fundamentals',
     checkedAt: '2026-11-21 10:05 IST',
     channel: 'Certificate ID Lookup',
-    outcome: 'Preview Checked (Not Verified On-Chain)',
+    outcome: 'Preview Record Checked',
   },
   {
     id: 'VER-LOG-102',
@@ -112,8 +85,8 @@ export const DEMO_VERIFICATION_HISTORY = [
     certificateId: 'CRED-DEMO-2025-1984',
     certificateTitle: 'Full-Stack Distributed Systems Honours Track',
     checkedAt: '2026-11-14 17:48 IST',
-    channel: 'Direct Portal Preview',
-    outcome: 'Pending Contract Deployment',
+    channel: 'Direct Portal Lookup',
+    outcome: 'Pending Registry Sync',
   },
 ];
 

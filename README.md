@@ -113,3 +113,12 @@ The frontend runs on `http://localhost:5173`. Requests to `/api/*` are proxied a
 | `frontend/` | `npm run dev` | Start Vite development server |
 | `frontend/` | `npm run build` | Build production frontend bundle |
 | `frontend/` | `npm run preview` | Preview production frontend build |
+| `blockchain/` | `npm run compile` | Compile Solidity contracts with Hardhat |
+| `blockchain/` | `npm run test` | Run Hardhat smart contract tests |
+| `blockchain/` | `npm run node` | Start local Hardhat EVM node (`8545`) |
+
+---
+
+## Blockchain Environment (Phase 5.1)
+
+See [blockchain/README.md](./blockchain/README.md) for Hardhat setup, Sepolia RPC configuration, environment variables (`SEPOLIA_RPC_URL`, `PRIVATE_KEY`, `ETHERSCAN_API_KEY`), and local blockchain test commands.

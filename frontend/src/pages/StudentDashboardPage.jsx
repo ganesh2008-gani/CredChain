@@ -5,6 +5,10 @@ import {
   INITIAL_NOTIFICATIONS,
   INITIAL_STUDENT_PROFILE,
 } from '../data/studentDashboardData.js';
+import {
+  downloadStudentCertificatePdf,
+  fetchStudentCertificates,
+} from '../services/apiClient.js';
 import DashboardLayout from '../components/dashboard/DashboardLayout.jsx';
 import OverviewTab from '../components/dashboard/OverviewTab.jsx';
 import CertificatesTab from '../components/dashboard/CertificatesTab.jsx';
@@ -24,21 +28,97 @@ function loadStoredJson(key, fallback) {
   }
 }
 
+function mapDbCertificate(cert) {
+  let statusKey = 'pending';
+  let verificationLabel = 'Pending Issuance';
+  let verificationNote =
+    'Queued by your institution registrar for final confirmation.';
+
+  if (cert.status === 'revoked') {
+    statusKey = 'revoked';
+    verificationLabel = 'Revoked by Institution';
+    verificationNote =
+      cert.revokedReason ||
+      'This certificate has been invalidated by the issuing institution.';
+  } else if (cert.status === 'issued' && cert.blockchainVerified) {
+    statusKey = 'issued';
+    verificationLabel = 'Verified Credential';
+    verificationNote =
+      'Officially issued by your institution and confirmed on the verification registry.';
+  } else if (cert.status === 'issued') {
+    statusKey = 'pending';
+    verificationLabel = 'Issued (Pending Verification Sync)';
+    verificationNote =
+      'Issued in your institution record; final registry anchoring is pending.';
+  }
+
+  return {
+    id: cert.certificateCode,
+    dbId: cert.id,
+    title: cert.degreeTitle,
+    category: cert.certificateType,
+    institution: cert.institutionName,
+    issuerCode: cert.department,
+    issuedDate: cert.graduationDate || cert.issuedAt?.slice(0, 10),
+    grade: cert.grade,
+    statusKey,
+    verificationLabel,
+    verificationNote,
+  };
+}
+
 export default function StudentDashboardPage({
-  health,
-  healthError,
-  healthLoading,
-  onRecheckHealth,
+  token,
+  user,
   onBackToLanding,
   onLogout,
 }) {
+  const isAuthenticatedStudent = Boolean(token && user?.role === 'student');
+
   const [activeTab, setActiveTab] = useState('overview');
   const [studentProfile, setStudentProfile] = useState(() =>
     loadStoredJson(PROFILE_STORAGE_KEY, INITIAL_STUDENT_PROFILE)
   );
+  const [certificates, setCertificates] = useState(INITIAL_CERTIFICATES);
   const [notifications, setNotifications] = useState(() =>
     loadStoredJson(NOTIF_STORAGE_KEY, INITIAL_NOTIFICATIONS)
   );
+
+  useEffect(() => {
+    if (!isAuthenticatedStudent) {
+      setCertificates(INITIAL_CERTIFICATES);
+      return;
+    }
+
+    let active = true;
+    fetchStudentCertificates(token)
+      .then((res) => {
+        if (!active) return;
+        if (res.student) {
+          setStudentProfile((prev) => ({
+            ...prev,
+            id: res.student.studentCode,
+            fullName: res.student.fullName,
+            email: res.student.email,
+            institution: res.student.institutionName,
+            department: res.student.department,
+            degreeProgram: res.student.course,
+            graduationYear: String(res.student.graduationYear),
+            accountStatus: 'Authenticated Student Session',
+          }));
+        }
+        if (Array.isArray(res.certificates)) {
+          setCertificates(res.certificates.map(mapDbCertificate));
+        }
+      })
+      .catch(() => {
+        // Keep demo fallback if API request fails
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isAuthenticatedStudent, token]);
 
   useEffect(() => {
     try {
@@ -94,31 +174,41 @@ export default function StudentDashboardPage({
       onSelectTab={setActiveTab}
       studentProfile={studentProfile}
       unreadCount={unreadCount}
-      health={health}
-      healthError={healthError}
-      healthLoading={healthLoading}
-      onRecheckHealth={onRecheckHealth}
       onBackToLanding={onBackToLanding}
       onLogout={handleLogoutClick}
     >
       {activeTab === 'overview' && (
         <OverviewTab
           studentProfile={studentProfile}
-          certificates={INITIAL_CERTIFICATES}
+          certificates={certificates}
           verificationHistory={DEMO_VERIFICATION_HISTORY}
           unreadCount={unreadCount}
-          health={health}
-          healthError={healthError}
-          healthLoading={healthLoading}
-          onRecheckHealth={onRecheckHealth}
           onNavigateTab={setActiveTab}
         />
       )}
 
       {activeTab === 'certificates' && (
         <CertificatesTab
-          certificates={INITIAL_CERTIFICATES}
+          certificates={certificates}
           studentProfile={studentProfile}
+          onDownloadCertificate={
+            isAuthenticatedStudent
+              ? async (cert) => {
+                  const blob = await downloadStudentCertificatePdf(
+                    token,
+                    cert.dbId || cert.id
+                  );
+                  const url = URL.createObjectURL(blob);
+                  const link = document.createElement('a');
+                  link.href = url;
+                  link.download = `${cert.id}.pdf`;
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                  URL.revokeObjectURL(url);
+                }
+              : undefined
+          }
         />
       )}
 

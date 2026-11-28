@@ -3,13 +3,11 @@ import {
   Award,
   Bell,
   Building2,
-  Clock,
+  CheckCircle2,
   Download,
   History,
   Info,
   Mail,
-  Server,
-  ShieldAlert,
   User,
   Wallet,
 } from 'lucide-react';
@@ -20,26 +18,24 @@ export default function OverviewTab({
   certificates,
   verificationHistory,
   unreadCount,
-  health,
-  healthError,
-  healthLoading,
-  onRecheckHealth,
   onNavigateTab,
 }) {
+  const issuedCount = certificates.filter((c) => c.statusKey === 'issued').length;
+
   const stats = [
     {
       label: 'Credentials in Wallet',
       value: certificates.length,
-      note: 'Demo records loaded',
+      note: 'Academic records available',
       icon: Award,
       accent: 'text-blue-600 bg-blue-50 ring-blue-200',
     },
     {
-      label: 'Pending On-Chain Proof',
-      value: certificates.length,
-      note: 'Smart contracts not connected yet',
-      icon: ShieldAlert,
-      accent: 'text-amber-700 bg-amber-50 ring-amber-200',
+      label: 'Issued Certificates',
+      value: issuedCount,
+      note: 'Ready to view and download',
+      icon: CheckCircle2,
+      accent: 'text-emerald-700 bg-emerald-50 ring-emerald-200',
     },
     {
       label: 'Verification Checks Logged',
@@ -51,7 +47,7 @@ export default function OverviewTab({
     {
       label: 'Unread Notifications',
       value: unreadCount,
-      note: 'Demo workspace alerts',
+      note: 'Workspace alerts',
       icon: Bell,
       accent: 'text-blue-700 bg-slate-100 ring-slate-200',
     },
@@ -59,18 +55,17 @@ export default function OverviewTab({
 
   return (
     <div className="space-y-6">
-      {/* Clear Demo vs Live Data Banner */}
+      {/* Student Workspace Banner */}
       <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-sm text-slate-700">
         <div className="flex items-start gap-3">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
           <div>
             <p className="font-semibold text-slate-900">
-              Phase 2 Student Workspace · Demo Data Preview
+              Student Credential Wallet · Preview
             </p>
             <p className="mt-0.5 text-xs text-slate-600">
-              Certificates, blockchain hashes, and verification logs below are clearly
-              labeled demo records. Live backend health status is fetched directly from{' '}
-              <span className="font-mono font-semibold text-blue-700">/api/health</span>.
+              View your academic profile, inspect credential status, download
+              certificate summaries, and track verification activity in one place.
             </p>
           </div>
         </div>
@@ -115,130 +110,72 @@ export default function OverviewTab({
         })}
       </section>
 
-      {/* Student Profile & Account Information + Live Backend Status */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-2.5">
-              <User className="h-5 w-5 text-blue-600" aria-hidden="true" />
-              <h2 className="text-base font-bold text-slate-950">
-                Student Profile &amp; Account Information
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('settings')}
-              className="cursor-pointer text-xs font-semibold text-blue-600 hover:text-violet-600"
-            >
-              Edit Profile &rarr;
-            </button>
+      {/* Student Profile & Account Information */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="flex items-center gap-2.5">
+            <User className="h-5 w-5 text-blue-600" aria-hidden="true" />
+            <h2 className="text-base font-bold text-slate-950">
+              Student Profile &amp; Account Information
+            </h2>
           </div>
-
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div>
-              <span className="text-xs font-medium text-slate-500">Full Name</span>
-              <p className="mt-0.5 text-sm font-semibold text-slate-900">
-                {studentProfile.fullName}
-              </p>
-            </div>
-            <div>
-              <span className="text-xs font-medium text-slate-500">Student ID</span>
-              <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900">
-                {studentProfile.id}
-              </p>
-            </div>
-            <div>
-              <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                Academic Email
-              </span>
-              <p className="mt-0.5 text-sm font-medium text-slate-800">
-                {studentProfile.email}
-              </p>
-            </div>
-            <div>
-              <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
-                <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Institution
-              </span>
-              <p className="mt-0.5 text-sm font-medium text-slate-800">
-                {studentProfile.institution}
-              </p>
-            </div>
-            <div>
-              <span className="text-xs font-medium text-slate-500">Degree Program</span>
-              <p className="mt-0.5 text-sm font-medium text-slate-800">
-                {studentProfile.degreeProgram}
-              </p>
-            </div>
-            <div>
-              <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
-                <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
-                Linked Wallet
-              </span>
-              <p className="mt-0.5 font-mono text-xs font-semibold text-violet-700">
-                {studentProfile.walletAddress}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Live Backend Connection Card */}
-        <section className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
-          <div>
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-2.5">
-                <Server className="h-5 w-5 text-violet-600" aria-hidden="true" />
-                <h2 className="text-base font-bold text-slate-950">
-                  Platform API Connection
-                </h2>
-              </div>
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                Live Endpoint
-              </span>
-            </div>
-
-            <div className="mt-5 space-y-3 text-sm">
-              {healthLoading && (
-                <p className="text-slate-600">Checking backend health...</p>
-              )}
-              {!healthLoading && health && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                  <p className="flex items-center gap-2 font-semibold text-emerald-800">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    Connected to {health.service}
-                  </p>
-                  <p className="mt-1 text-xs text-emerald-700">
-                    Environment: <span className="font-mono">{health.environment}</span>
-                  </p>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-emerald-700">
-                    <Clock className="h-3 w-3" aria-hidden="true" />
-                    {new Date(health.timestamp).toLocaleString()}
-                  </p>
-                </div>
-              )}
-              {!healthLoading && healthError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
-                  Unable to reach backend API: {healthError}
-                </div>
-              )}
-
-              <p className="text-xs leading-relaxed text-slate-500">
-                Blockchain RPC, MetaMask signing, and PostgreSQL certificate APIs
-                are not active yet. Dashboard records remain in demo mode.
-              </p>
-            </div>
-          </div>
-
           <button
             type="button"
-            onClick={onRecheckHealth}
-            className="mt-5 w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+            onClick={() => onNavigateTab('settings')}
+            className="cursor-pointer text-xs font-semibold text-blue-600 hover:text-violet-600"
           >
-            Refresh Backend Status
+            Edit Profile &rarr;
           </button>
-        </section>
-      </div>
+        </div>
+
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <span className="text-xs font-medium text-slate-500">Full Name</span>
+            <p className="mt-0.5 text-sm font-semibold text-slate-900">
+              {studentProfile.fullName}
+            </p>
+          </div>
+          <div>
+            <span className="text-xs font-medium text-slate-500">Student ID</span>
+            <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900">
+              {studentProfile.id}
+            </p>
+          </div>
+          <div>
+            <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              Academic Email
+            </span>
+            <p className="mt-0.5 text-sm font-medium text-slate-800">
+              {studentProfile.email}
+            </p>
+          </div>
+          <div>
+            <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Institution
+            </span>
+            <p className="mt-0.5 text-sm font-medium text-slate-800">
+              {studentProfile.institution}
+            </p>
+          </div>
+          <div>
+            <span className="text-xs font-medium text-slate-500">Degree Program</span>
+            <p className="mt-0.5 text-sm font-medium text-slate-800">
+              {studentProfile.degreeProgram}
+            </p>
+          </div>
+          <div>
+            <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
+              <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
+              Linked Wallet
+            </span>
+            <p className="mt-0.5 font-mono text-xs font-semibold text-violet-700">
+              {studentProfile.walletAddress}
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Recent Certificates + Recent Verification History */}
       <div className="grid gap-6 lg:grid-cols-12">

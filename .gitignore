@@ -10,6 +10,17 @@ node_modules/
 dist/
 build/
 
+# Hardhat / Solidity build artifacts
+blockchain/artifacts/
+blockchain/cache/
+blockchain/typechain-types/
+blockchain/coverage/
+
+# Local SQLite database
+backend/data/
+*.db
+*.db-journal
+
 # Logs
 npm-debug.log*
 *.log

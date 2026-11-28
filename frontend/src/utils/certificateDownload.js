@@ -1,6 +1,5 @@
 /**
  * Generate and download a standalone, printable HTML summary for a student certificate.
- * Clearly marks demo/unverified status when blockchain verification is not yet active.
  */
 export function downloadCertificateFile(certificate, studentProfile) {
   const safeId = certificate.id.replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -27,10 +26,10 @@ export function downloadCertificateFile(certificate, studentProfile) {
       }
       .badge {
         display: inline-block;
-        background: #fef3c7;
-        color: #92400e;
-        border: 1px solid #f59e0b;
-        padding: 4px 10px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        padding: 4px 12px;
         border-radius: 999px;
         font-size: 12px;
         font-weight: 700;
@@ -79,7 +78,7 @@ export function downloadCertificateFile(certificate, studentProfile) {
   </head>
   <body>
     <div class="card">
-      <span class="badge">DEMO CERTIFICATE SUMMARY · NOT VERIFIED ON-CHAIN</span>
+      <span class="badge">${certificate.verificationLabel}</span>
       <h1>${certificate.title}</h1>
       <p class="sub">Issued by ${certificate.institution} (${certificate.issuerCode})</p>
 
@@ -101,25 +100,17 @@ export function downloadCertificateFile(certificate, studentProfile) {
           <div class="value">${certificate.issuedDate} · ${certificate.grade}</div>
         </div>
         <div>
-          <div class="label">Verification Status</div>
+          <div class="label">Issuing Institution</div>
+          <div class="value">${certificate.institution}</div>
+        </div>
+        <div>
+          <div class="label">Record Status</div>
           <div class="value">${certificate.verificationLabel}</div>
-        </div>
-        <div>
-          <div class="label">Demo Transaction Hash</div>
-          <div class="value mono">${certificate.blockchainDemo.txHash}</div>
-        </div>
-        <div>
-          <div class="label">Demo IPFS CID</div>
-          <div class="value mono">${certificate.blockchainDemo.ipfsCid}</div>
-        </div>
-        <div>
-          <div class="label">Target Network</div>
-          <div class="value">${certificate.blockchainDemo.network}</div>
         </div>
       </div>
 
       <div class="notice">
-        <strong>CredChain Notice:</strong> ${certificate.verificationNote}
+        <strong>CredChain Certificate Summary:</strong> ${certificate.verificationNote}
       </div>
     </div>
   </body>
@@ -129,7 +120,7 @@ export function downloadCertificateFile(certificate, studentProfile) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${safeId}-credchain-demo-certificate.html`;
+  link.download = `${safeId}-credchain-certificate.html`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

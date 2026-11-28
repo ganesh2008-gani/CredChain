@@ -10,17 +10,24 @@ import Footer from '../components/Footer.jsx';
 import ActionModal from '../components/ActionModal.jsx';
 
 export default function HomePage({
+  currentUser,
   health,
   healthError,
   healthLoading,
   onRecheckHealth,
-  onEnterStudentDashboard,
+  onAuthSuccess,
+  onOpenPortal,
+  onEnterStudentDemo,
 }) {
   const [modalMode, setModalMode] = useState(null);
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <Navbar onOpenModal={setModalMode} />
+      <Navbar
+        onOpenModal={setModalMode}
+        currentUser={currentUser}
+        onOpenPortal={onOpenPortal}
+      />
       <main>
         <HeroSection onOpenModal={setModalMode} />
         <TrustStats />
@@ -28,7 +35,7 @@ export default function HomePage({
         <FeaturesSection />
         <BenefitsSection
           onOpenModal={setModalMode}
-          onEnterStudentDashboard={onEnterStudentDashboard}
+          onEnterStudentDashboard={onEnterStudentDemo}
         />
         <VerifyCtaSection
           health={health}
@@ -41,7 +48,8 @@ export default function HomePage({
       <ActionModal
         mode={modalMode}
         onClose={() => setModalMode(null)}
-        onEnterStudentDashboard={onEnterStudentDashboard}
+        onAuthSuccess={onAuthSuccess}
+        onEnterStudentDemo={onEnterStudentDemo}
       />
     </div>
   );

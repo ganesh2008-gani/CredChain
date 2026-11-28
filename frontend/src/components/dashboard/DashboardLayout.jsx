@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  RefreshCw,
   Settings,
   ShieldCheck,
   X,
@@ -26,10 +25,6 @@ export default function DashboardLayout({
   onSelectTab,
   studentProfile,
   unreadCount,
-  health,
-  healthError,
-  healthLoading,
-  onRecheckHealth,
   onBackToLanding,
   onLogout,
   children,
@@ -215,33 +210,6 @@ export default function DashboardLayout({
             </div>
 
             <div className="flex items-center gap-2.5 sm:gap-3">
-              {/* Live Backend API Connection Pill */}
-              <div className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs sm:inline-flex">
-                {healthLoading && (
-                  <span className="text-slate-600">Checking API...</span>
-                )}
-                {!healthLoading && health && (
-                  <span className="flex items-center gap-1.5 font-medium text-emerald-700">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    Backend API Online
-                  </span>
-                )}
-                {!healthLoading && healthError && (
-                  <span className="flex items-center gap-1.5 font-medium text-rose-700">
-                    <span className="h-2 w-2 rounded-full bg-rose-500" />
-                    API Offline
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={onRecheckHealth}
-                  title="Recheck backend health"
-                  className="cursor-pointer text-blue-600 hover:text-blue-800"
-                >
-                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-
               <button
                 type="button"
                 onClick={() => onSelectTab('notifications')}

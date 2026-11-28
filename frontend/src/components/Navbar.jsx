@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, ShieldCheck, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/landingContent.js';
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, currentUser, onOpenPortal }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -53,20 +53,32 @@ export default function Navbar({ onOpenModal }) {
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-3 md:flex">
-          <button
-            type="button"
-            onClick={() => handleActionClick('login')}
-            className="cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          >
-            Login
-          </button>
-          <button
-            type="button"
-            onClick={() => handleActionClick('get-started')}
-            className="cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:from-blue-500 hover:to-violet-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-          >
-            Get Started
-          </button>
+          {currentUser ? (
+            <button
+              type="button"
+              onClick={onOpenPortal}
+              className="cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:from-blue-500 hover:to-violet-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            >
+              Open {currentUser.role === 'institution' ? 'Institution' : currentUser.role === 'employer' ? 'Employer' : currentUser.role === 'admin' ? 'Admin' : 'My'} Portal
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => handleActionClick('login')}
+                className="cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                Login
+              </button>
+              <button
+                type="button"
+                onClick={() => handleActionClick('get-started')}
+                className="cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:from-blue-500 hover:to-violet-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                Get Started
+              </button>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -103,21 +115,36 @@ export default function Navbar({ onOpenModal }) {
                 {item.label}
               </a>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-3 border-t border-slate-800 pt-4">
-              <button
-                type="button"
-                onClick={() => handleActionClick('login')}
-                className="cursor-pointer rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
-              >
-                Login
-              </button>
-              <button
-                type="button"
-                onClick={() => handleActionClick('get-started')}
-                className="cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-blue-500 hover:to-violet-500"
-              >
-                Get Started
-              </button>
+            <div className="mt-2 border-t border-slate-800 pt-4">
+              {currentUser ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenPortal();
+                  }}
+                  className="w-full cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-blue-500 hover:to-violet-500"
+                >
+                  Open {currentUser.role === 'institution' ? 'Institution' : currentUser.role === 'employer' ? 'Employer' : currentUser.role === 'admin' ? 'Admin' : 'My'} Portal
+                </button>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleActionClick('login')}
+                    className="cursor-pointer rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
+                  >
+                    Login
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleActionClick('get-started')}
+                    className="cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-blue-500 hover:to-violet-500"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

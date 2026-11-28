@@ -46,7 +46,7 @@ export default function ProfileSettingsTab({
                 Profile &amp; Notification Settings
               </h2>
               <p className="text-xs text-slate-500">
-                Saved in browser demo storage until PostgreSQL user profiles are connected.
+                Saved locally in your browser during this preview session.
               </p>
             </div>
           </div>
@@ -163,8 +163,8 @@ export default function ProfileSettingsTab({
                   </p>
                 </div>
               </div>
-              <span className="rounded-full bg-violet-100 px-3 py-1 text-[11px] font-semibold text-violet-800">
-                MetaMask Integration Upcoming
+              <span className="rounded-full bg-slate-200 px-3 py-1 text-[11px] font-semibold text-slate-700">
+                Wallet Optional
               </span>
             </div>
           </div>
